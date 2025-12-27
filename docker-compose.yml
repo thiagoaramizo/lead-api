@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    container_name: lead-api-app
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017
+    depends_on:
+      - mongo
+    networks:
+      - lead-network
+
+  mongo:
+    image: mongo:latest
+    container_name: lead-api-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - lead-network
+
+networks:
+  lead-network:
+    driver: bridge
+
+volumes:
+  mongo_data:
